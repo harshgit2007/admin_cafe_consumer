@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin's Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 onclick="navigate('story')" style="margin: 0 auto;">Admin's Cafe</h1>
+        <!-- Admin link has been permanently removed for the consumer app -->
+    </header>
+
+    <!-- LANDING PAGE / STORY VIEW -->
+    <div id="view-story" class="view active">
+        <section class="hero" style="padding: 4rem 1rem;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Welcome</h2>
+            <p style="font-size: 1.1rem; font-weight: 400;">Your favorite place to unwind.</p>
+            
+            <button onclick="navigate('menu')" class="action-btn" style="background: var(--special); color: white; margin: 2rem auto; width: 80%; max-width: 300px; box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);">
+                View Menu to Order
+            </button>
+        </section>
+
+        <div class="container" style="padding: 2.5rem 1.5rem; text-align: center; background: var(--white); border-radius: 20px; margin-top: -30px; position: relative; box-shadow: 0 -10px 20px rgba(0,0,0,0.05);">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.8rem;">Our Story</h3>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                Born from a passion for rich blends and warm conversations, <strong>Admin's Cafe</strong> is your home away from home. We started with a simple idea: to create a space where great food meets great company.
+            </p>
+            <p style="color: #555; line-height: 1.8; font-size: 0.95rem;">
+                Every cup we brew and every dish we serve is crafted with love, using only the freshest ingredients. Scan the code, sit back, and let us bring comfort right to your table.
+            </p>
+        </div>
+    </div>
+
+    <!-- PUBLIC MENU -->
+    <div id="view-menu" class="view">
+        <div style="padding: 1rem 1rem 0; display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="font-size: 1.5rem;">Our Menu</h2>
+            <button onclick="navigate('story')" style="background: none; border: none; color: var(--primary); text-decoration: underline; font-weight: 500;">Back to Story</button>
+        </div>
+        
+        <h3 class="section-title">✨ Today's Special</h3>
+        <div class="horizontal-scroll" id="specials-container"></div>
+        <div class="category-bubbles" id="category-bar"></div>
+        <div class="menu-grid" id="menu-grid"></div>
+        <div class="cart-pill" id="cart-pill" style="display: none;" onclick="navigate('checkout')">
+            <span><span id="pill-count">0</span> items | <span id="pill-total">₹0</span></span>
+            <span>View Cart ➔</span>
+        </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div id="view-checkout" class="view">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">Checkout</h2>
+            <button onclick="navigate('menu')" style="margin-bottom: 1.5rem; background: none; border: none; color: var(--primary); font-weight: 600;">← Back to Menu</button>
+            <div class="card-bg" id="order-summary"></div>
+            
+            <div class="card-bg">
+                <h3>Details & Requests</h3><br>
+                <input type="text" id="cust-name" class="form-control" placeholder="Your Name">
+                <input type="text" id="cust-table" class="form-control" placeholder="Table Number / Phone">
+                <textarea id="cust-notes" class="form-control" placeholder="Any special instructions? (e.g. Less spicy, extra cheese)"></textarea>
+            </div>
+
+            <div class="card-bg">
+                <h3>Payment Method</h3><br>
+                <label style="display: flex; gap: 10px; margin-bottom: 1rem;"><input type="radio" name="pay-method" value="upi" checked onchange="updatePayButtons()"> UPI App</label>
+                <label style="display: flex; gap: 10px;"><input type="radio" name="pay-method" value="cash" onchange="updatePayButtons()"> Cash on Counter</label>
+            </div>
+            <div id="pay-action-container"></div>
+        </div>
+    </div>
+
+    <!-- Firebase Connection Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
