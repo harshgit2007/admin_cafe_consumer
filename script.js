@@ -1,13 +1,13 @@
 // --- 1. FIREBASE CONNECTION ---
-// Paste your Firebase Config block here!
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "123456789",
-    appId: "1:123456789:web:abcdef"
+    apiKey: "AIzaSyAblGUG8zByJUx11AuT6b-DvXVUy3t9OTY",
+    authDomain: "admincafe-c0cb8.firebaseapp.com",
+    databaseURL: "https://admincafe-c0cb8-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "admincafe-c0cb8",
+    storageBucket: "admincafe-c0cb8.firebasestorage.app",
+    messagingSenderId: "79241169886",
+    appId: "1:79241169886:web:2e016f12a15c92f7bd2b4f",
+    measurementId: "G-D77530XVCG"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
